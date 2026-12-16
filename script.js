@@ -36,3 +36,21 @@ if('IntersectionObserver' in window){
 }else{
   revealTargets.forEach(element=>element.classList.add('is-visible'));
 }
+
+if(document.body.classList.contains('home')){
+  const backToTop=document.createElement('button');
+  backToTop.className='back-to-top';
+  backToTop.type='button';
+  backToTop.setAttribute('aria-label','Til toppen');
+  backToTop.innerHTML='&uarr;';
+  document.body.append(backToTop);
+
+  const intro=document.querySelector('.hero');
+  const updateBackToTop=()=>backToTop.classList.toggle('is-visible',window.scrollY>=(intro?.offsetHeight||0));
+  window.addEventListener('scroll',updateBackToTop,{passive:true});
+  backToTop.addEventListener('click',()=>{
+    window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    updateBackToTop();
+  });
+  updateBackToTop();
+}
